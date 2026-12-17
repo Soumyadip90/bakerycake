@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Track or Cancel Order | SD BAKEHOUSE India</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',
+            ivory: '#F4EDE6',
+            espresso: '#2C1E16',
+            cocoa: '#4A3525',
+            blush: '#F6D6DC',
+            mint: '#CBE4D8',
+            gold: '#D8A48F',
+            goldDark: '#9E624C',
+            sage: '#3E6B56',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #2C1E16;
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-espresso/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+      <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl sm:rounded-2xl bg-blush border-2 border-espresso flex items-center justify-center text-espresso font-sans font-extrabold text-xs sm:text-sm tracking-tight shadow-sm">SD</div>
+        <div class="min-w-0">
+          <span class="font-sans text-base sm:text-xl font-extrabold tracking-wide text-espresso block leading-none truncate">SD BAKEHOUSE</span>
+          <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-sage font-bold mt-0.5 block truncate">Order Lookup &amp; Cancellation</span>
+        </div>
+      </a>
+      <a href="index.html" class="shrink-0 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold border border-espresso/20 text-espresso hover:bg-espresso hover:text-cream transition">
+        <span class="sm:hidden">← Menu</span>
+        <span class="hidden sm:inline">← Back to Menu</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-2xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-12 space-y-5 sm:space-y-6">
+    <!-- LOOKUP CARD -->
+    <div class="bg-white p-4 sm:p-8 rounded-2xl sm:rounded-3xl border border-espresso/10 shadow-sm space-y-4 sm:space-y-5">
+      <div>
+        <span class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-sage">Self-Service Order Portal</span>
+        <h1 class="font-serif text-2xl sm:text-4xl font-bold text-espresso mt-1 leading-tight">Track or Cancel Your Order</h1>
+        <p class="text-xs text-cocoa/75 mt-1 leading-relaxed">Enter your Order ID (e.g. <strong>SD-813937</strong>) and registered 10-digit mobile number.</p>
+      </div>
+
+      <form onsubmit="findOrder(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+        <div>
+          <label class="block text-[11px] sm:text-xs font-bold uppercase text-cocoa/75 mb-1">Order ID *</label>
+          <input type="text" id="lookup-order-id" required placeholder="e.g. SD-813937"
+            class="w-full px-3.5 sm:px-4 py-2.5 rounded-xl border border-espresso/15 bg-cream text-sm font-mono uppercase focus:outline-none focus:border-espresso" />
+        </div>
+        <div>
+          <label class="block text-[11px] sm:text-xs font-bold uppercase text-cocoa/75 mb-1">Registered Mobile (+91) *</label>
+          <input type="tel" inputmode="numeric" id="lookup-phone" required maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number"
+            class="w-full px-3.5 sm:px-4 py-2.5 rounded-xl border border-espresso/15 bg-cream text-sm focus:outline-none focus:border-espresso" />
+        </div>
+        <div class="sm:col-span-2">
+          <button type="submit" class="w-full py-3.5 rounded-full bg-espresso text-cream font-bold text-sm hover:bg-blush hover:text-espresso transition shadow active:scale-[0.99]">
+            Find My Order
+          </button>
+        </div>
+      </form>
+
+      <p id="lookup-error" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 px-3.5 sm:px-4 py-2.5 rounded-xl"></p>
+    </div>
+
+    <!-- ORDER DETAILS & CANCELLATION PANEL -->
+    <div id="order-result-card" class="hidden bg-white p-4 sm:p-8 rounded-2xl sm:rounded-3xl border border-espresso/10 shadow-md space-y-4 sm:space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-espresso/10 pb-3.5 sm:pb-4">
+        <div>
+          <span class="text-[11px] sm:text-xs text-cocoa/60 block">Order Reference</span>
+          <span id="res-order-id" class="font-mono text-base sm:text-lg font-bold text-espresso">SD-000000</span>
+        </div>
+        <span id="res-status-badge" class="px-3 py-1 sm:px-3.5 rounded-full text-[11px] sm:text-xs font-bold bg-mint text-espresso">Confirmed</span>
+      </div>
+
+      <div id="res-details" class="bg-cream rounded-2xl p-3.5 sm:p-4 text-xs sm:text-sm space-y-2 border border-espresso/10 break-words"></div>
+
+      <!-- CANCELLATION SECTION (Shown only if order can still be cancelled) -->
+      <div id="cancel-action-box" class="pt-2 space-y-3">
+        <label class="block text-[11px] sm:text-xs font-bold uppercase text-cocoa/75">Reason for Cancellation *</label>
+        <select id="cancel-reason" class="w-full px-3.5 py-2.5 rounded-xl border border-espresso/15 bg-cream text-sm">
+          <option value="Change of plans / Event postponed">Change of plans / Event postponed</option>
+          <option value="Ordered wrong cake weight or flavour">Ordered wrong cake weight or flavour</option>
+          <option value="Need delivery on a different date/address">Need delivery on a different date/address</option>
+          <option value="Other personal reason">Other personal reason</option>
+        </select>
+
+        <button type="button" onclick="cancelCustomerOrder()"
+          class="w-full py-3.5 rounded-full bg-red-600 hover:bg-red-700 text-white font-bold text-sm transition shadow active:scale-[0.99]">
+          Cancel Order &amp; Release Stock
+        </button>
+        <p class="text-[11px] text-cocoa/65 text-center leading-relaxed">
+          <b>Note: Orders can only be cancelled before our kitchen begins baking/preparation.</b>
+        </p>
+      </div>
+
+      <div id="cannot-cancel-note" class="hidden text-xs font-semibold text-amber-900 bg-blush/40 border border-espresso/15 p-3.5 rounded-xl text-center leading-relaxed"></div>
+    </div>
+  </main>
+
+  <footer class="bg-espresso text-cream/75 py-6 sm:py-8 text-center text-xs mt-8 sm:mt-12 px-4">
+    <p>&copy; 2026 SD BAKEHOUSE Artisanal Bakery India.</p>
+  </footer>
+
+  <script>
+    const ADMIN_EMAIL = 'soumyadipsd12@gmail.com';
+    const STORAGE_KEYS = {
+      CAKES: 'vc_india_cakes_v2',
+      ORDERS: 'vc_india_orders_v2'
+    };
+
+    let matchedOrder = null;
+
+    function formatINR(amount) {
+      return '₹' + Number(amount).toLocaleString('en-IN');
+    }
+
+    function findOrder(e) {
+      e.preventDefault();
+      const inputId = document.getElementById('lookup-order-id').value.trim().toUpperCase();
+      const inputPhone = document.getElementById('lookup-phone').value.trim();
+      const errEl = document.getElementById('lookup-error');
+      const cardEl = document.getElementById('order-result-card');
+
+      const orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS) || '[]');
+      matchedOrder = orders.find(o => {
+        const storedDigits = String(o.phone || '').replace(/\D/g, '').slice(-10);
+        return String(o.orderId).toUpperCase() === inputId && storedDigits === inputPhone;
+      });
+
+      if (!matchedOrder) {
+        errEl.textContent = 'No matching order found. Please check your Order ID and 10-digit mobile number.';
+        errEl.classList.remove('hidden');
+        cardEl.classList.add('hidden');
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      renderOrderCard(matchedOrder);
+      cardEl.classList.remove('hidden');
+    }
+
+    function renderOrderCard(order) {
+      document.getElementById('res-order-id').textContent = order.orderId;
+      const badge = document.getElementById('res-status-badge');
+      const status = order.status || 'Confirmed';
+
+      if (status.includes('Cancelled')) {
+        badge.className = 'px-3 py-1 sm:px-3.5 rounded-full text-[11px] sm:text-xs font-bold bg-red-100 text-red-700';
+      } else if (status === 'Confirmed') {
+        badge.className = 'px-3 py-1 sm:px-3.5 rounded-full text-[11px] sm:text-xs font-bold bg-mint text-espresso';
+      } else {
+        badge.className = 'px-3 py-1 sm:px-3.5 rounded-full text-[11px] sm:text-xs font-bold bg-blush text-espresso';
+      }
+      badge.textContent = status;
+
+      document.getElementById('res-details').innerHTML = `
+        <p><strong>Cake:</strong> ${order.quantity}x ${order.cakeName} (${order.size})</p>
+        ${order.addons?.length ? `<p><strong>Extras:</strong> ${order.addons.join(', ')}</p>` : ''}
+        <p><strong>Customer:</strong> ${order.customerName} (${order.phone})</p>
+        <p><strong>Delivery Slot:</strong> ${order.deliveryDate} | ${order.slot}</p>
+        <p><strong>Address:</strong> ${order.address} - ${order.pincode}</p>
+        <p><strong>Total Amount:</strong> ${formatINR(order.total)} (${order.payment})</p>
+        ${order.cancelReason ? `<p class="text-red-700 font-semibold pt-1"><strong>Cancellation Reason:</strong> ${order.cancelReason}</p>` : ''}
+      `;
+
+      const cancelBox = document.getElementById('cancel-action-box');
+      const cannotNote = document.getElementById('cannot-cancel-note');
+
+      if (status === 'Confirmed') {
+        cancelBox.classList.remove('hidden');
+        cannotNote.classList.add('hidden');
+      } else if (status.includes('Cancelled')) {
+        cancelBox.classList.add('hidden');
+        cannotNote.classList.remove('hidden');
+        cannotNote.textContent = `This order was cancelled on ${order.cancelledAt || 'record'}. Stock has been restored.`;
+      } else {
+        cancelBox.classList.add('hidden');
+        cannotNote.classList.remove('hidden');
+        cannotNote.textContent = `This order is currently "${status}" and can no longer be cancelled online. Please contact SD BAKEHOUSE directly.`;
+      }
+    }
+
+    function findMatchingSize(cakeObj, order) {
+      if (!cakeObj || !Array.isArray(cakeObj.sizes) || cakeObj.sizes.length === 0) return null;
+
+      let match = cakeObj.sizes.find(
+        s => String(s.label).trim().toLowerCase() === String(order.size || '').trim().toLowerCase()
+      );
+      if (match) return match;
+
+      const orderWeightPrefix = String(order.size || '').split('(')[0].trim().toLowerCase();
+      if (orderWeightPrefix) {
+        match = cakeObj.sizes.find(
+          s => String(s.label).split('(')[0].trim().toLowerCase() === orderWeightPrefix
+        );
+        if (match) return match;
+      }
+
+      const idx = Number(order.sizeIndex);
+      if (!Number.isNaN(idx) && cakeObj.sizes[idx]) return cakeObj.sizes[idx];
+
+      return cakeObj.sizes[0];
+    }
+
+    function cancelCustomerOrder() {
+      if (!matchedOrder || matchedOrder.status !== 'Confirmed') return;
+      if (!confirm(`Are you sure you want to cancel order ${matchedOrder.orderId}?`)) return;
+
+      const reason = document.getElementById('cancel-reason').value;
+      const orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS) || '[]');
+      const cakes = JSON.parse(localStorage.getItem(STORAGE_KEYS.CAKES) || '[]');
+
+      const orderIdx = orders.findIndex(o => o.orderId === matchedOrder.orderId);
+      if (orderIdx === -1) return;
+
+      orders[orderIdx].status = 'Cancelled by Customer';
+      orders[orderIdx].cancelReason = reason;
+      orders[orderIdx].cancelledAt = new Date().toLocaleString('en-IN');
+      localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
+
+      const cakeObj = cakes.find(c => c.id === orders[orderIdx].cakeId) ||
+                      cakes.find(c => c.name.toLowerCase() === String(orders[orderIdx].cakeName || '').toLowerCase());
+      const sizeObj = findMatchingSize(cakeObj, orders[orderIdx]);
+      if (sizeObj) {
+        sizeObj.stock = Number(sizeObj.stock || 0) + Number(orders[orderIdx].quantity || 1);
+        localStorage.setItem(STORAGE_KEYS.CAKES, JSON.stringify(cakes));
+      }
+
+      const formData = new FormData();
+      formData.append('_subject', `CANCELLED Order #${orders[orderIdx].orderId} - SD BAKEHOUSE`);
+      formData.append('_template', 'table');
+      formData.append('_captcha', 'false');
+      if (orders[orderIdx].email) formData.append('_cc', orders[orderIdx].email);
+      formData.append('Order_ID', orders[orderIdx].orderId);
+      formData.append('Status', 'CANCELLED BY CUSTOMER');
+      formData.append('Cake_Item', `${orders[orderIdx].quantity}x ${orders[orderIdx].cakeName} (${orders[orderIdx].size})`);
+      formData.append('Customer_Name', orders[orderIdx].customerName);
+      formData.append('Customer_Phone', orders[orderIdx].phone);
+      formData.append('Cancellation_Reason', reason);
+
+      fetch(`https://formsubmit.co/ajax/${encodeURIComponent(ADMIN_EMAIL)}`, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: formData
+      }).catch(() => {});
+
+      matchedOrder = orders[orderIdx];
+      renderOrderCard(matchedOrder);
+      alert(`Order ${matchedOrder.orderId} has been cancelled and stock has been restored.`);
+    }
+  </script>
+</body>
+</html>
