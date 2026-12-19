@@ -53,7 +53,7 @@
         <input type="password" inputmode="numeric" id="pin-input" maxlength="8" placeholder="••••" required
           class="w-full text-center tracking-[0.5em] text-2xl font-bold py-3.5 px-4 rounded-xl border border-espresso/20 bg-cream focus:outline-none focus:border-espresso" />
         <p id="pin-error" class="text-xs text-red-600 font-semibold hidden">Invalid PIN.</p>
-        <button type="submit" class="w-full py-3.5 rounded-xl bg-espresso text-cream font-bold hover:bg-cocoa transition">Unlock Dashboard</button>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-espresso text-cream font-bold hover:bg-cocoa transition">Admin Login</button>
       </form>
     </div>
 
@@ -461,7 +461,7 @@
     window.openScreenshotModal = (orderId) => {
       const order = orders.find(o => o.orderId === orderId);
       if (!order?.paymentScreenshot) return;
-      document.getElementById('screenshot-modal-title').textContent = `UPI Proof — ${order.orderId} (${formatINR(order.total)})`;
+      document.getElementById('screenshot-modal-title').textContent = `UPI Proof — ${order.orderId} `;
       document.getElementById('screenshot-modal-img').src = order.paymentScreenshot;
       const m = document.getElementById('screenshot-modal');
       m.classList.remove('hidden'); m.classList.add('flex');
