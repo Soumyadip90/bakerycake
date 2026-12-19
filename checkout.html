@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Complete Your Order | SD BAKEHOUSE India</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2', ivory: '#F4EDE6', espresso: '#2C1E16', cocoa: '#4A3525',
+            blush: '#F6D6DC', mint: '#CBE4D8', gold: '#D8A48F', goldDark: '#9E624C', sage: '#3E6B56',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>body { background-color: #FAF7F2; color: #2C1E16; -webkit-tap-highlight-color: transparent; }</style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col overflow-x-hidden">
+
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-espresso/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+      <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl sm:rounded-2xl bg-blush border-2 border-espresso flex items-center justify-center text-espresso font-sans font-extrabold text-xs sm:text-sm">SD</div>
+        <div class="min-w-0">
+          <span class="font-sans text-base sm:text-xl font-extrabold tracking-wide text-espresso block leading-none truncate">SD BAKEHOUSE</span>
+          <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-sage font-bold mt-0.5 block truncate">Express Cake Checkout</span>
+        </div>
+      </a>
+      <a id="back-to-product" href="index.html" class="shrink-0 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold border border-espresso/20 text-espresso hover:bg-espresso hover:text-cream transition">
+        <span class="sm:hidden">← Cake</span>
+        <span class="hidden sm:inline">← Back to Cake Details</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+
+      <form id="order-form" onsubmit="handleCheckoutSubmit(event)"
+        class="lg:col-span-7 bg-white p-4 sm:p-8 rounded-2xl sm:rounded-3xl border border-espresso/10 shadow-sm space-y-5 sm:space-y-6">
+
+        <div>
+          <span class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-sage">SD BAKEHOUSE Checkout</span>
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1">Delivery &amp; Personalisation</h1>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+          <div>
+            <label class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-cocoa/75 mb-1.5">Weight / Size</label>
+            <select id="form-size" onchange="recalculate()" class="w-full px-3.5 py-2.5 rounded-xl border border-espresso/15 bg-cream text-sm font-semibold"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-cocoa/75 mb-1.5">Quantity</label>
+            <input type="number" inputmode="numeric" id="form-qty" min="1" value="1" oninput="recalculate()" onchange="recalculate()"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-espresso/15 bg-cream text-sm font-bold" />
+            <p id="qty-stock-note" class="text-[11px] text-sage font-semibold mt-1"></p>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-cocoa/75 mb-1.5">Message on Cake (Optional)</label>
+          <input type="text" id="form-inscription" placeholder='e.g. "Happy Birthday Aarav!"'
+            class="w-full px-3.5 sm:px-4 py-2.5 rounded-xl border border-espresso/15 bg-cream text-sm focus:outline-none focus:border-espresso" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-cocoa/75 mb-2">Add Celebration Extras</label>
+          <div id="form-addons" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <div class="pt-4 border-t border-espresso/10 space-y-4">
+          <h3 class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-espresso">Recipient Details</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-cocoa mb-1">Full Name *</label>
+              <input type="text" id="cust-name" required placeholder="e.g. Ananya Sharma" class="w-full px-3.5 py-2.5 rounded-xl border border-espresso/15 bg-cream text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-cocoa mb-1">Mobile Number (+91) *</label>
+              <input type="tel" inputmode="numeric" id="cust-phone" required pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number" class="w-full px-3.5 py-2.5 rounded-xl border border-espresso/15 bg-cream text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-cocoa mb-1">Customer Email Address (Receipt sent here) *</label>
+            <input type="email" id="cust-email" required placeholder="Enter customer email address" class="w-full px-3.5 py-2.5 rounded-xl border border-espresso/15 bg-cream text-sm font-medium" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-cocoa mb-1">Delivery PIN Code *</label>
+              <input type="text" inputmode="numeric" id="cust-pin" required pattern="[1-9][0-9]{5}" maxlength="6"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-sage/30 bg-mint/40 text-espresso text-sm font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-cocoa mb-1">Delivery Date *</label>
+              <input type="date" id="cust-date" required class="w-full px-3.5 py-2.5 rounded-xl border border-espresso/15 bg-cream text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-cocoa mb-1">Time Slot *</label>
+              <select id="cust-slot" class="w-full px-3.5 py-2.5 rounded-xl border border-espresso/15 bg-cream text-sm">
+                <option value="11:00 AM - 2:00 PM">11:00 AM – 2:00 PM</option>
+                <option value="3:00 PM - 6:00 PM">3:00 PM – 6:00 PM</option>
+                <option value="7:00 PM - 10:00 PM">7:00 PM – 10:00 PM</option>
+                <option value="Midnight (11:30 PM - 12:15 AM)">Midnight Delivery</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-cocoa mb-1">Complete House / Flat / Landmark Address *</label>
+            <textarea id="cust-address" rows="2" required placeholder="Flat No., Building Name, Street, Area, City" class="w-full px-3.5 py-2.5 rounded-xl border border-espresso/15 bg-cream text-sm"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-cocoa mb-1">Payment Method *</label>
+            <select id="cust-payment" class="w-full px-3.5 py-2.5 rounded-xl border border-espresso/15 bg-cream text-sm font-semibold">
+              <option value="UPI (GPay / PhonePe / Paytm)">UPI (GPay / PhonePe / Paytm)</option>
+            </select>
+            <div class="mt-2 p-3 rounded-xl bg-blush/40 border border-espresso/15 text-xs text-espresso leading-relaxed">
+              Please pay <strong>30% advance</strong> (or full amount) via UPI to <strong>+91 123456789</strong> on the next screen and upload your payment screenshot to confirm the order.
+              <br class="mb-1" /> Pay the remaining amount via UPI or Cash at the time of delivery.
+            </div>
+          </div>
+        </div>
+
+        <button id="submit-order-btn" type="submit" class="w-full py-3.5 sm:py-4 rounded-full bg-espresso text-cream font-bold text-sm sm:text-base hover:bg-blush hover:text-espresso transition shadow-lg active:scale-[0.99] px-4">
+          Proceed to Payment →
+        </button>
+      </form>
+
+      <div class="order-first lg:order-last lg:col-span-5 bg-white p-4 sm:p-8 rounded-2xl sm:rounded-3xl border border-espresso/10 shadow-sm space-y-4 sm:space-y-5 lg:sticky lg:top-28">
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-espresso border-b border-espresso/10 pb-2.5 sm:pb-3">Order Summary</h2>
+        <div class="flex items-center gap-3 sm:gap-4">
+          <img id="sum-img" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=400&q=80" alt="Cake" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-xl sm:rounded-2xl object-cover border border-espresso/10" />
+          <div class="min-w-0">
+            <span id="sum-dietary" class="text-[10px] sm:text-[11px] font-bold text-sage">100% Eggless</span>
+            <h3 id="sum-name" class="font-serif text-lg sm:text-xl font-bold text-espresso leading-snug truncate">Loading...</h3>
+            <p id="sum-size" class="text-xs text-cocoa/75">500g</p>
+          </div>
+        </div>
+
+        <div class="space-y-2 text-xs sm:text-sm border-t border-espresso/10 pt-3 sm:pt-4">
+          <div class="flex justify-between">
+            <span class="text-cocoa/80">Cake Price (<span id="sum-qty">1</span>x)</span>
+            <span id="sum-cake-total" class="font-semibold">₹0</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-cocoa/80">Celebration Add-ons</span>
+            <span id="sum-addons-total" class="font-semibold">₹0</span>
+          </div>
+          <div class="flex justify-between text-sage">
+            <span>Doorstep Delivery</span>
+            <span class="font-semibold">FREE</span>
+          </div>
+          <div class="flex justify-between text-base sm:text-lg font-bold text-espresso border-t border-espresso/10 pt-3">
+            <span>Grand Total</span>
+            <span id="sum-grand-total">₹0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-espresso text-cream/75 py-6 sm:py-8 text-center text-xs mt-8 sm:mt-12 px-4">
+    <p>&copy; 2026 SD BAKEHOUSE Artisanal Bakery India.</p>
+  </footer>
+
+  <script type="module">
+    import { fetchCakeByIdFromDB, fetchCakesFromDB, fetchSettingsFromDB } from './firebase-db.js';
+
+    const PENDING_KEY = 'sd_pending_upi_order_v1';
+    const DEFAULT_ADDONS = [
+      { id: 'addon-1', name: 'Golden Sparkler Candle', price: 60 },
+      { id: 'addon-2', name: 'Happy Birthday Acrylic Topper', price: 99 },
+      { id: 'addon-3', name: 'Chocolate Message Plaque', price: 80 },
+      { id: 'addon-4', name: 'Box of 4 Assorted Macarons', price: 240 }
+    ];
+
+    let activeCake = null;
+    let addons = DEFAULT_ADDONS;
+
+    function formatINR(amount) {
+      return '₹' + Number(amount).toLocaleString('en-IN');
+    }
+
+    async function initCheckout() {
+      const params = new URLSearchParams(window.location.search);
+      const cakeId = params.get('id');
+      const sizeIdx = parseInt(params.get('size') || '0', 10);
+      const pinParam = (params.get('pin') || '700064').trim();
+
+      if (cakeId) activeCake = await fetchCakeByIdFromDB(cakeId);
+      if (!activeCake) {
+        const all = await fetchCakesFromDB();
+        activeCake = all[0] || null;
+      }
+      addons = await fetchSettingsFromDB('addons', DEFAULT_ADDONS);
+      if (!activeCake) { alert('Cake not found.'); window.location.href = 'index.html'; return; }
+
+      document.getElementById('back-to-product').href = `product.html?id=${encodeURIComponent(activeCake.id)}`;
+      document.getElementById('sum-img').src = activeCake.image;
+      document.getElementById('sum-name').textContent = activeCake.name;
+      document.getElementById('sum-dietary').textContent = activeCake.dietary || '100% Eggless';
+      document.getElementById('cust-pin').value = pinParam;
+
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('cust-date').min = today;
+      document.getElementById('cust-date').value = today;
+
+      const sizes = activeCake.sizes || [{ label: '500g Standard', extra: 0, stock: 0 }];
+      document.getElementById('form-size').innerHTML = sizes.map((s, idx) => {
+        const st = Number(s.stock || 0);
+        return `<option value="${idx}" ${idx === sizeIdx ? 'selected' : ''} ${st <= 0 ? 'disabled' : ''}>
+          ${s.label} ${Number(s.extra) > 0 ? `(+${formatINR(s.extra)})` : ''} — ${st > 0 ? `${st} in stock` : 'Out of Stock'}
+        </option>`;
+      }).join('');
+
+      document.getElementById('form-addons').innerHTML = addons.map(a => `
+        <label class="cursor-pointer border border-espresso/15 rounded-xl p-3 sm:p-2.5 flex items-center justify-between gap-2 text-xs hover:bg-mint/25 transition">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <input type="checkbox" value="${a.id}" onchange="window.recalculate()" class="addon-check accent-espresso w-4 h-4 shrink-0" />
+            <span class="font-medium truncate">${a.name}</span>
+          </div>
+          <span class="text-goldDark font-bold shrink-0">+${formatINR(a.price)}</span>
+        </label>
+      `).join('');
+
+      window.recalculate();
+    }
+
+    window.recalculate = function() {
+      if (!activeCake) return { sizeIdx: 0, qty: 1, sizeLabel: '', grandTotal: 0 };
+      const sizeIdx = parseInt(document.getElementById('form-size').value, 10) || 0;
+      const sizes = activeCake.sizes || [{ label: '500g', extra: 0, stock: 0 }];
+      const selectedSize = sizes[sizeIdx] || sizes[0];
+      const maxSizeStock = Math.max(0, Number(selectedSize.stock || 0));
+
+      const qtyInput = document.getElementById('form-qty');
+      qtyInput.max = Math.max(1, maxSizeStock);
+      document.getElementById('qty-stock-note').textContent = `Available for ${selectedSize.label}: ${maxSizeStock} in stock`;
+
+      let qty = parseInt(qtyInput.value, 10) || 1;
+      if (maxSizeStock > 0 && qty > maxSizeStock) { qty = maxSizeStock; qtyInput.value = qty; }
+      if (qty < 1) { qty = 1; qtyInput.value = 1; }
+
+      const unitPrice = Number(activeCake.price) + Number(selectedSize.extra || 0);
+      const cakeTotal = unitPrice * qty;
+
+      let addonsTotal = 0;
+      document.querySelectorAll('.addon-check:checked').forEach(cb => {
+        const found = addons.find(a => a.id === cb.value);
+        if (found) addonsTotal += Number(found.price);
+      });
+
+      const grandTotal = cakeTotal + addonsTotal;
+      document.getElementById('sum-size').textContent = selectedSize.label;
+      document.getElementById('sum-qty').textContent = qty;
+      document.getElementById('sum-cake-total').textContent = formatINR(cakeTotal);
+      document.getElementById('sum-addons-total').textContent = formatINR(addonsTotal);
+      document.getElementById('sum-grand-total').textContent = formatINR(grandTotal);
+
+      return { sizeIdx, qty, sizeLabel: selectedSize.label, grandTotal };
+    };
+
+    window.handleCheckoutSubmit = async function(e) {
+      e.preventDefault();
+      const freshCake = await fetchCakeByIdFromDB(activeCake.id);
+      const calc = window.recalculate();
+      const targetSizeObj = freshCake?.sizes?.[calc.sizeIdx];
+
+      if (!targetSizeObj || Number(targetSizeObj.stock || 0) < calc.qty) {
+        alert(`Sorry! Insufficient stock remaining for ${calc.sizeLabel}.`);
+        window.location.href = `product.html?id=${encodeURIComponent(activeCake.id)}`;
+        return;
+      }
+
+      const chosenAddons = [];
+      document.querySelectorAll('.addon-check:checked').forEach(cb => {
+        const found = addons.find(a => a.id === cb.value);
+        if (found) chosenAddons.push(found.name);
+      });
+
+      const orderId = 'SD-' + Math.floor(100000 + Math.random() * 900000);
+      const draftOrder = {
+        orderId,
+        cakeId: freshCake.id,
+        cakeName: freshCake.name,
+        size: calc.sizeLabel,
+        sizeIndex: calc.sizeIdx,
+        quantity: calc.qty,
+        addons: chosenAddons,
+        inscription: document.getElementById('form-inscription').value.trim(),
+        customerName: document.getElementById('cust-name').value.trim(),
+        phone: '+91 ' + document.getElementById('cust-phone').value.trim(),
+        email: document.getElementById('cust-email').value.trim(),
+        pincode: document.getElementById('cust-pin').value.trim(),
+        deliveryDate: document.getElementById('cust-date').value,
+        slot: document.getElementById('cust-slot').value,
+        address: document.getElementById('cust-address').value.trim(),
+        payment: document.getElementById('cust-payment').value,
+        total: calc.grandTotal,
+        status: 'Confirmed',
+        createdAt: new Date().toLocaleString('en-IN')
+      };
+
+      sessionStorage.setItem(PENDING_KEY, JSON.stringify(draftOrder));
+      window.location.href = `upi-payment.html?orderId=${encodeURIComponent(orderId)}`;
+    };
+
+    initCheckout();
+  </script>
+</body>
+</html>
