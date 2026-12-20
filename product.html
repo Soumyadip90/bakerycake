@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Cake Details | SD BAKEHOUSE India</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2', ivory: '#F4EDE6', espresso: '#2C1E16', cocoa: '#4A3525',
+            blush: '#F6D6DC', mint: '#CBE4D8', gold: '#D8A48F', goldDark: '#9E624C', sage: '#3E6B56',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #FAF7F2; color: #2C1E16; -webkit-tap-highlight-color: transparent; }
+    #zoom-stage { overflow: hidden; cursor: grab; }
+    #zoom-stage:active { cursor: grabbing; }
+    #product-img { transition: transform 0.2s ease-out; transform-origin: center center; user-select: none; -webkit-user-drag: none; }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col overflow-x-hidden">
+
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-espresso/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+      <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl sm:rounded-2xl bg-blush border-2 border-espresso flex items-center justify-center text-espresso font-sans font-extrabold text-xs sm:text-sm">SD</div>
+        <div class="min-w-0">
+          <span class="font-sans text-base sm:text-xl font-extrabold tracking-wide text-espresso block leading-none truncate">SD BAKEHOUSE</span>
+          <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-sage font-bold mt-0.5 block truncate">Artisanal Bakery • India</span>
+        </div>
+      </a>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="openCartDrawer()" class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold bg-blush text-espresso border border-espresso/15 hover:bg-mint transition flex items-center gap-1.5">
+          <span>🛒 Cart</span>
+          <span id="nav-cart-count" class="px-1.5 py-0.2 rounded-full bg-espresso text-cream text-[10px] font-extrabold">0</span>
+        </button>
+        <a href="index.html" class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold border border-espresso/20 text-espresso hover:bg-espresso hover:text-cream transition">
+          <span class="sm:hidden">← Menu</span>
+          <span class="hidden sm:inline">← Back to Menu</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="product-container" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 items-start">
+
+      <div class="lg:col-span-6 space-y-3 sm:space-y-4 lg:sticky lg:top-28">
+        <div id="zoom-stage" class="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-ivory border border-espresso/15 shadow-lg aspect-[4/3]">
+          <img id="product-img" src="" alt="Cake Image" class="w-full h-full object-cover" draggable="false" />
+          <div id="stock-pill" class="absolute top-3 left-3 sm:top-4 sm:left-4"></div>
+          <div class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 bg-espresso/90 backdrop-blur text-cream px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold">
+            Zoom: <span id="zoom-level-text">100%</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-white p-3 sm:p-3.5 rounded-2xl border border-espresso/10 shadow-sm">
+          <span class="text-xs text-cocoa/75 font-medium text-center sm:text-left">Inspect cake texture &amp; finish:</span>
+          <div class="grid grid-cols-3 sm:flex items-center gap-2">
+            <button type="button" onclick="changeZoom(-0.25)" class="justify-center px-3 py-2 sm:px-3.5 rounded-xl bg-blush/50 hover:bg-espresso hover:text-cream text-espresso text-xs font-bold transition flex items-center gap-1">− Out</button>
+            <button type="button" onclick="resetZoom()" class="px-3 py-2 rounded-xl border border-espresso/15 hover:bg-cream text-cocoa text-xs font-semibold transition">Reset</button>
+            <button type="button" onclick="changeZoom(0.25)" class="justify-center px-3 py-2 sm:px-3.5 rounded-xl bg-espresso hover:bg-cocoa text-cream text-xs font-bold transition flex items-center gap-1">+ In</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 space-y-5 sm:space-y-6 bg-white p-4 sm:p-8 rounded-2xl sm:rounded-3xl border border-espresso/10 shadow-sm">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span id="prod-category" class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-sage">Loading...</span>
+            <span>•</span>
+            <span id="prod-dietary" class="text-[11px] sm:text-xs font-bold text-green-700 bg-green-50 px-2.5 py-0.5 rounded-full border border-green-200">100% Eggless</span>
+          </div>
+          <h1 id="prod-name" class="font-serif text-3xl sm:text-4xl font-bold text-espresso leading-tight">Loading Cake...</h1>
+          <div class="mt-2.5 sm:mt-3 flex flex-wrap items-baseline gap-2.5 sm:gap-3">
+            <span id="prod-display-price" class="text-2xl sm:text-3xl font-bold text-espresso">₹0</span>
+            <span id="selected-size-stock-badge" class="text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded-full bg-mint text-espresso"></span>
+          </div>
+          <p id="prod-desc" class="text-xs sm:text-sm text-cocoa/80 mt-3 leading-relaxed"></p>
+        </div>
+
+        <div class="bg-cream rounded-2xl p-4 sm:p-5 border border-espresso/10 space-y-3">
+          <div>
+            <h3 class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-espresso flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-blush border border-espresso shrink-0"></span> Key Ingredients
+            </h3>
+            <p id="prod-ingredients" class="text-xs text-cocoa/85 mt-1 leading-relaxed"></p>
+          </div>
+          <div class="pt-2 border-t border-espresso/10">
+            <h3 class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-espresso flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-mint border border-espresso shrink-0"></span> How We Craft It (Making Process)
+            </h3>
+            <p id="prod-making" class="text-xs text-cocoa/85 mt-1 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-cocoa/75 mb-2">1. Select Cake Weight / Size (Live Stock Shown)</label>
+          <div id="prod-sizes" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <div class="bg-blush/30 rounded-2xl p-3.5 sm:p-4 border-2 border-espresso/15 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <label class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-espresso">
+              2. Verify Delivery PIN Code <span class="text-red-600">*</span>
+            </label>
+            <span id="pin-badge" class="text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded bg-cream text-espresso border border-espresso/15">Required to unlock actions</span>
+          </div>
+          <div class="flex gap-2">
+            <input type="text" inputmode="numeric" id="pincode-input" maxlength="6" oninput="invalidatePinOnEdit()" onkeydown="if(event.key==='Enter'){event.preventDefault();checkPincode();}" placeholder="Enter 6-digit PIN (e.g. 700019)"
+              class="flex-1 min-w-0 px-3.5 sm:px-4 py-2.5 rounded-xl border border-espresso/20 bg-white text-sm font-semibold tracking-wider focus:outline-none focus:border-espresso" />
+            <button type="button" onclick="checkPincode()" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl bg-espresso text-cream text-xs font-bold hover:bg-cocoa transition">Check</button>
+          </div>
+          <p id="pincode-status" class="text-xs font-semibold hidden"></p>
+        </div>
+
+        <!-- SIDE-BY-SIDE BUY NOW & ADD TO CART -->
+        <div class="pt-1 sm:pt-2 space-y-2.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+            <a id="btn-buy-now" href="#verify-pin" onclick="return handleBuyClick(event)"
+              class="flex items-center justify-center text-center w-full py-3.5 sm:py-4 rounded-full bg-gray-300 text-gray-500 font-bold text-xs sm:text-sm cursor-not-allowed transition px-4">
+              Verify PIN to Buy Now
+            </a>
+            <button id="btn-add-cart" type="button" onclick="handleAddToCart()"
+              class="flex items-center justify-center text-center w-full py-3.5 sm:py-4 rounded-full bg-gray-200 text-gray-400 border border-gray-300 font-bold text-xs sm:text-sm cursor-not-allowed transition px-4">
+              + Add to Cart
+            </button>
+          </div>
+          <p id="buy-lock-hint" class="text-center text-[11px] text-cocoa/70">
+            Enter a serviceable 6-digit PIN code above and tap <strong>Check</strong> to unlock Buy Now &amp; Add to Cart.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- CART DRAWER -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden justify-end bg-espresso/60 backdrop-blur-sm" onclick="closeCartDrawer()">
+    <div class="bg-cream w-full max-w-md h-full flex flex-col shadow-2xl border-l border-espresso/15" onclick="event.stopPropagation()">
+      <div class="p-4 sm:p-6 bg-white border-b border-espresso/10 flex items-center justify-between gap-2">
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso leading-none">Your Cart</h2>
+          <p class="text-[11px] text-cocoa/75 mt-1">Adjust quantities for each cake &amp; size, then click Buy Now.</p>
+        </div>
+        <button type="button" onclick="closeCartDrawer()" class="w-8 h-8 rounded-full bg-cream border border-espresso/15 font-bold shrink-0">✕</button>
+      </div>
+
+      <div id="cart-items-list" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5"></div>
+
+      <div id="cart-footer" class="p-4 sm:p-5 bg-white border-t border-espresso/10 space-y-3">
+        <div class="flex justify-between items-center text-sm font-bold text-espresso">
+          <span>Total (<span id="cart-total-units">0</span> items):</span>
+          <span id="cart-subtotal-price" class="text-lg font-extrabold">₹0</span>
+        </div>
+        <a href="checkout.html?mode=cart"
+          class="block text-center w-full py-3.5 rounded-full bg-espresso text-cream font-bold text-xs sm:text-sm hover:bg-blush hover:text-espresso transition shadow-md">
+          Buy Now →
+        </a>
+        <div class="flex items-center justify-between text-xs pt-1">
+          <a href="index.html" class="font-bold text-espresso underline hover:text-sage">+ Add More Cakes</a>
+          <button type="button" onclick="clearCart()" class="font-semibold text-red-600 hover:underline">Clear Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-espresso text-cream/75 py-6 sm:py-8 text-center text-xs mt-8 sm:mt-12 px-4">
+    <p>&copy; 2026 SD BAKEHOUSE Artisanal Bakery India.</p>
+  </footer>
+
+  <script type="module">
+    import { fetchCakeByIdFromDB, fetchCakesFromDB, fetchSettingsFromDB } from './firebase-db.js';
+
+    const DEFAULT_PINCODES = ['700001', '700019', '700029', '700064', '700091', '400001', '560001', '110001'];
+    const CART_KEY = 'sd_bakehouse_cart_v1';
+
+    let currentCake = null;
+    let validPins = DEFAULT_PINCODES;
+    let selectedSizeIndex = 0;
+    let isPincodeVerified = false;
+    let verifiedPincode = '';
+    let zoomScale = 1, panX = 0, panY = 0, isDragging = false, startX = 0, startY = 0;
+
+    function formatINR(amount) {
+      return '₹' + Number(amount || 0).toLocaleString('en-IN');
+    }
+
+    function getCart() {
+      try {
+        return JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCart(items) {
+      localStorage.setItem(CART_KEY, JSON.stringify(items));
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const items = getCart();
+      const totalUnits = items.reduce((s, i) => s + Number(i.quantity || 1), 0);
+      const subtotal = items.reduce((s, i) => s + Number(i.unitPrice || 0) * Number(i.quantity || 1), 0);
+
+      document.getElementById('nav-cart-count').textContent = totalUnits;
+      document.getElementById('cart-total-units').textContent = totalUnits;
+      document.getElementById('cart-subtotal-price').textContent = formatINR(subtotal);
+      document.getElementById('cart-footer').classList.toggle('hidden', items.length === 0);
+
+      const listEl = document.getElementById('cart-items-list');
+      if (items.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl p-8 text-center border border-espresso/10 space-y-3 my-6">
+            <p class="font-serif text-2xl font-bold text-espresso">Your cart is empty</p>
+            <p class="text-xs text-cocoa/75">Verify your delivery PIN on any cake and tap <strong>+ Add to Cart</strong>.</p>
+            <a href="index.html" class="inline-block px-5 py-2.5 rounded-full bg-espresso text-cream text-xs font-bold">Browse Menu</a>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = items.map((item, idx) => `
+        <div class="bg-white rounded-2xl p-3.5 border border-espresso/10 shadow-sm space-y-3">
+          <div class="flex gap-3 items-center">
+            <img src="${item.image}" alt="${item.cakeName}" class="w-16 h-16 rounded-xl object-cover border border-espresso/10 shrink-0" />
+            <div class="min-w-0 flex-1">
+              <h4 class="font-serif text-lg font-bold text-espresso leading-tight truncate">${item.cakeName}</h4>
+              <p class="text-xs text-cocoa/75 mt-0.5">${item.sizeLabel}</p>
+              <div class="flex items-center justify-between gap-2 mt-1">
+                <span class="text-sm font-extrabold text-espresso">${formatINR(Number(item.unitPrice) * Number(item.quantity || 1))}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-mint text-espresso">PIN: ${item.pincode}</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-espresso/10">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] font-semibold text-cocoa/75 mr-1">Qty:</span>
+              <button type="button" onclick="changeCartItemQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-cream border border-espresso/20 font-bold text-xs">−</button>
+              <span class="w-7 text-center text-xs font-extrabold">${item.quantity}</span>
+              <button type="button" onclick="changeCartItemQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-cream border border-espresso/20 font-bold text-xs">+</button>
+            </div>
+            <button type="button" onclick="removeCartItem(${idx})"
+              class="px-3 py-1.5 rounded-full bg-red-50 text-red-600 hover:bg-red-600 hover:text-white text-xs font-bold transition">
+              Remove
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.changeCartItemQty = function(idx, delta) {
+      const items = getCart();
+      const item = items[idx];
+      if (!item) return;
+      const maxSt = Number(item.maxStock || 99);
+      const next = Number(item.quantity || 1) + delta;
+      if (next <= 0) {
+        items.splice(idx, 1);
+      } else if (next <= maxSt) {
+        item.quantity = next;
+      } else {
+        alert(`Only ${maxSt} left in stock for ${item.cakeName} (${item.sizeLabel}).`);
+      }
+      saveCart(items);
+    };
+
+    window.openCartDrawer = function() {
+      updateCartUI();
+      const drawer = document.getElementById('cart-drawer');
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+    };
+
+    window.closeCartDrawer = function() {
+      const drawer = document.getElementById('cart-drawer');
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+    };
+
+    window.removeCartItem = function(idx) {
+      const items = getCart();
+      items.splice(idx, 1);
+      saveCart(items);
+    };
+
+    window.clearCart = function() {
+      if (getCart().length && confirm('Remove all cakes from your cart?')) {
+        saveCart([]);
+      }
+    };
+
+    function getActiveSizeObj() {
+      const sizes = currentCake?.sizes || [{ label: '500g Standard', extra: 0, stock: 0 }];
+      return sizes[selectedSizeIndex] || sizes[0];
+    }
+
+    function isProductOrSizeOutOfStock() {
+      if (!currentCake) return true;
+      const totalStock = (currentCake.sizes || []).reduce((sum, s) => sum + Number(s.stock || 0), 0);
+      const selectedStock = Number(getActiveSizeObj().stock || 0);
+      return totalStock <= 0 || selectedStock <= 0;
+    }
+
+    async function loadProduct() {
+      updateCartUI();
+      const params = new URLSearchParams(window.location.search);
+      const cakeId = params.get('id');
+
+      if (cakeId) currentCake = await fetchCakeByIdFromDB(cakeId);
+      if (!currentCake) {
+        const all = await fetchCakesFromDB();
+        currentCake = all[0] || null;
+      }
+      validPins = await fetchSettingsFromDB('pincodes', DEFAULT_PINCODES);
+
+      if (!currentCake) {
+        document.getElementById('prod-name').textContent = 'Cake not found';
+        return;
+      }
+
+      document.getElementById('product-img').src = currentCake.image;
+      document.getElementById('prod-category').textContent = currentCake.category;
+      document.getElementById('prod-dietary').textContent = currentCake.dietary || '100% Eggless';
+      document.getElementById('prod-name').textContent = currentCake.name;
+      document.getElementById('prod-desc').textContent = currentCake.description;
+      document.getElementById('prod-ingredients').textContent = currentCake.ingredients || 'Fresh dairy cream, flour, sugar, natural flavourings.';
+      document.getElementById('prod-making').textContent = currentCake.makingProcess || 'Freshly baked to order in our kitchen.';
+
+      const sizes = currentCake.sizes || [{ label: '500g Standard', extra: 0, stock: 0 }];
+      const firstAvailableIdx = sizes.findIndex(s => Number(s.stock || 0) > 0);
+      selectedSizeIndex = firstAvailableIdx !== -1 ? firstAvailableIdx : 0;
+
+      const existingCart = getCart();
+      if (existingCart.length > 0 && existingCart[0].pincode) {
+        document.getElementById('pincode-input').value = existingCart[0].pincode;
+        await window.checkPincode();
+      }
+
+      renderSizeCards();
+      updateSelectedSizeDetails();
+    }
+
+    function renderSizeCards() {
+      const sizes = currentCake.sizes || [];
+      document.getElementById('prod-sizes').innerHTML = sizes.map((s, idx) => {
+        const szStock = Number(s.stock || 0);
+        const isSelected = idx === selectedSizeIndex;
+        const stockTag = szStock <= 0
+          ? `<span class="text-[11px] font-bold text-red-600">Out of Stock (0)</span>`
+          : `<span class="text-[11px] font-bold text-sage">Stock: ${szStock} left</span>`;
+
+        return `
+          <div onclick="window.selectSize(${idx})"
+            class="cursor-pointer border rounded-2xl p-3 sm:p-3.5 transition ${isSelected ? 'border-espresso bg-mint/35 ring-1 ring-espresso' : 'border-espresso/15 bg-white hover:bg-cream/60'}">
+            <div class="flex items-center justify-between gap-2 text-xs font-bold text-espresso">
+              <span>${s.label}</span>
+              <span class="text-goldDark shrink-0">${Number(s.extra) > 0 ? `+${formatINR(s.extra)}` : 'Base'}</span>
+            </div>
+            <div class="mt-1 flex items-center justify-between gap-2">
+              <span class="text-[11px] text-cocoa/70">Total: ${formatINR(Number(currentCake.price) + Number(s.extra || 0))}</span>
+              ${stockTag}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.selectSize = function(idx) {
+      selectedSizeIndex = idx;
+      renderSizeCards();
+      updateSelectedSizeDetails();
+      if (document.getElementById('pincode-input').value.trim().length > 0) {
+        window.checkPincode();
+      }
+    };
+
+    function updateSelectedSizeDetails() {
+      const activeSize = getActiveSizeObj();
+      const extra = Number(activeSize.extra || 0);
+      const szStock = Number(activeSize.stock || 0);
+
+      document.getElementById('prod-display-price').textContent = formatINR(Number(currentCake.price) + extra);
+      const badge = document.getElementById('selected-size-stock-badge');
+      const heroPill = document.getElementById('stock-pill');
+
+      if (szStock <= 0) {
+        badge.className = 'text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded-full bg-red-100 text-red-700';
+        badge.textContent = `${activeSize.label}: Out of Stock`;
+        heroPill.innerHTML = `<span class="px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-bold bg-red-600 text-white shadow">Out of Stock</span>`;
+      } else {
+        badge.className = 'text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded-full bg-mint text-espresso';
+        badge.textContent = `${activeSize.label}: ${szStock} in stock`;
+        heroPill.innerHTML = `<span class="px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-bold bg-sage text-white shadow">${szStock} available</span>`;
+      }
+      updateActionButtonsState();
+    }
+
+    function applyTransform() {
+      const img = document.getElementById('product-img');
+      const stageEl = document.getElementById('zoom-stage');
+      img.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomScale})`;
+      stageEl.style.touchAction = zoomScale > 1 ? 'none' : 'pan-y';
+      document.getElementById('zoom-level-text').textContent = `${Math.round(zoomScale * 100)}%`;
+    }
+    window.changeZoom = (delta) => { zoomScale = Math.min(3, Math.max(1, zoomScale + delta)); if (zoomScale === 1) { panX = 0; panY = 0; } applyTransform(); };
+    window.resetZoom = () => { zoomScale = 1; panX = 0; panY = 0; applyTransform(); };
+
+    const stage = document.getElementById('zoom-stage');
+    stage.addEventListener('mousedown', (e) => { if (zoomScale <= 1) return; isDragging = true; startX = e.clientX - panX; startY = e.clientY - panY; });
+    window.addEventListener('mousemove', (e) => { if (!isDragging) return; panX = e.clientX - startX; panY = e.clientY - startY; applyTransform(); });
+    window.addEventListener('mouseup', () => { isDragging = false; });
+    stage.addEventListener('touchstart', (e) => { if (zoomScale <= 1 || e.touches.length !== 1) return; isDragging = true; startX = e.touches[0].clientX - panX; startY = e.touches[0].clientY - panY; }, { passive: true });
+    stage.addEventListener('touchmove', (e) => { if (!isDragging || e.touches.length !== 1) return; e.preventDefault(); panX = e.touches[0].clientX - startX; panY = e.touches[0].clientY - startY; applyTransform(); }, { passive: false });
+    window.addEventListener('touchend', () => { isDragging = false; });
+
+    window.invalidatePinOnEdit = function() {
+      const currentVal = document.getElementById('pincode-input').value.trim();
+      if (isPincodeVerified && currentVal !== verifiedPincode) {
+        isPincodeVerified = false;
+        verifiedPincode = '';
+        document.getElementById('pin-badge').textContent = 'Re-verify PIN';
+        document.getElementById('pin-badge').className = 'text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded bg-cream text-espresso border border-espresso/15';
+        document.getElementById('pincode-status').classList.add('hidden');
+        updateActionButtonsState();
+      }
+    };
+
+    window.checkPincode = async function() {
+      if (currentCake?.id) {
+        const fresh = await fetchCakeByIdFromDB(currentCake.id);
+        if (fresh) currentCake = fresh;
+      }
+      const pin = document.getElementById('pincode-input').value.trim();
+      const statusEl = document.getElementById('pincode-status');
+      const badgeEl = document.getElementById('pin-badge');
+      const activeSize = getActiveSizeObj();
+      statusEl.classList.remove('hidden');
+
+      if (isProductOrSizeOutOfStock()) {
+        isPincodeVerified = false; verifiedPincode = '';
+        badgeEl.textContent = 'Out of Stock';
+        badgeEl.className = 'text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded bg-red-100 text-red-700';
+        statusEl.className = 'text-xs font-bold text-red-600';
+        statusEl.textContent = `✕ Out of Stock! "${currentCake.name}" (${activeSize.label}) is currently out of stock.`;
+        updateActionButtonsState();
+        return;
+      }
+
+      if (!/^[1-9][0-9]{5}$/.test(pin)) {
+        isPincodeVerified = false; verifiedPincode = '';
+        badgeEl.textContent = 'Invalid PIN';
+        badgeEl.className = 'text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded bg-red-100 text-red-700';
+        statusEl.className = 'text-xs font-semibold text-red-600';
+        statusEl.textContent = 'Please enter a valid 6-digit Indian PIN code.';
+        updateActionButtonsState();
+        return;
+      }
+
+      if (validPins.includes(pin)) {
+        isPincodeVerified = true; verifiedPincode = pin;
+        badgeEl.textContent = '✓ Deliverable';
+        badgeEl.className = 'text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded bg-mint text-espresso';
+        statusEl.className = 'text-xs font-semibold text-sage';
+        statusEl.textContent = `✓ Delivery available for PIN ${pin}`;
+      } else {
+        isPincodeVerified = false; verifiedPincode = '';
+        badgeEl.textContent = 'Not Serviceable';
+        badgeEl.className = 'text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded bg-red-100 text-red-700';
+        statusEl.className = 'text-xs font-semibold text-red-600';
+        statusEl.textContent = `✕ Sorry, we do not deliver to PIN ${pin} yet.`;
+      }
+      updateActionButtonsState();
+    };
+
+    function updateActionButtonsState() {
+      const buyBtn = document.getElementById('btn-buy-now');
+      const cartBtn = document.getElementById('btn-add-cart');
+      const lockHint = document.getElementById('buy-lock-hint');
+      const activeSize = getActiveSizeObj();
+      const szStock = Number(activeSize.stock || 0);
+
+      if (isProductOrSizeOutOfStock()) {
+        buyBtn.href = '#out-of-stock';
+        buyBtn.textContent = `${activeSize.label} — Out of Stock`;
+        buyBtn.className = 'flex items-center justify-center text-center w-full py-3.5 sm:py-4 rounded-full bg-gray-300 text-gray-500 font-bold text-xs sm:text-sm cursor-not-allowed transition px-4';
+        cartBtn.className = 'flex items-center justify-center text-center w-full py-3.5 sm:py-4 rounded-full bg-gray-200 text-gray-400 border border-gray-300 font-bold text-xs sm:text-sm cursor-not-allowed transition px-4';
+        lockHint.textContent = 'This item is currently out of stock and cannot be ordered.';
+        return;
+      }
+
+      if (isPincodeVerified) {
+        const params = new URLSearchParams({ id: currentCake.id, size: String(selectedSizeIndex), pin: verifiedPincode });
+        buyBtn.href = `checkout.html?${params.toString()}`;
+        buyBtn.textContent = `Buy Now (${szStock} left)`;
+        buyBtn.className = 'flex items-center justify-center text-center w-full py-3.5 sm:py-4 rounded-full bg-espresso text-cream font-bold text-xs sm:text-sm hover:bg-blush hover:text-espresso transition shadow-lg cursor-pointer px-4';
+
+        cartBtn.className = 'flex items-center justify-center text-center w-full py-3.5 sm:py-4 rounded-full bg-mint text-espresso border-2 border-espresso font-bold text-xs sm:text-sm hover:bg-blush transition shadow-sm cursor-pointer px-4';
+        lockHint.textContent = `Delivering to ${verifiedPincode}. Buy Now immediately or Add to Cart to adjust quantities for multiple cakes.`;
+      } else {
+        buyBtn.href = '#verify-pin';
+        buyBtn.textContent = 'Verify PIN to Buy Now';
+        buyBtn.className = 'flex items-center justify-center text-center w-full py-3.5 sm:py-4 rounded-full bg-gray-300 text-gray-500 font-bold text-xs sm:text-sm cursor-not-allowed transition px-4';
+
+        cartBtn.className = 'flex items-center justify-center text-center w-full py-3.5 sm:py-4 rounded-full bg-gray-200 text-gray-400 border border-gray-300 font-bold text-xs sm:text-sm cursor-not-allowed transition px-4';
+        lockHint.innerHTML = 'Enter a serviceable 6-digit PIN code above and tap <strong>Check</strong> to unlock Buy Now &amp; Add to Cart.';
+      }
+    }
+
+    window.handleBuyClick = function(e) {
+      if (isProductOrSizeOutOfStock()) { e.preventDefault(); alert('Sorry, this product/weight is currently out of stock.'); return false; }
+      if (!isPincodeVerified) { e.preventDefault(); alert('Please verify your 6-digit PIN code first.'); document.getElementById('pincode-input').focus(); return false; }
+      return true;
+    };
+
+    window.handleAddToCart = function() {
+      if (isProductOrSizeOutOfStock()) { alert('Sorry, this product/weight is currently out of stock.'); return; }
+      if (!isPincodeVerified) { alert('Please verify your 6-digit PIN code first.'); document.getElementById('pincode-input').focus(); return; }
+
+      const activeSize = getActiveSizeObj();
+      const maxStock = Number(activeSize.stock || 0);
+      const unitPrice = Number(currentCake.price) + Number(activeSize.extra || 0);
+      const items = getCart();
+
+      const existingIdx = items.findIndex(i => i.cakeId === currentCake.id && i.sizeIndex === selectedSizeIndex);
+      if (existingIdx !== -1) {
+        const nextQty = Math.min(maxStock, Number(items[existingIdx].quantity || 1) + 1);
+        items[existingIdx] = { ...items[existingIdx], quantity: nextQty, unitPrice, maxStock, pincode: verifiedPincode };
+      } else {
+        items.push({
+          cakeId: currentCake.id,
+          cakeName: currentCake.name,
+          image: currentCake.image,
+          sizeIndex: selectedSizeIndex,
+          sizeLabel: activeSize.label,
+          quantity: 1,
+          unitPrice,
+          maxStock,
+          pincode: verifiedPincode
+        });
+      }
+
+      saveCart(items);
+      window.openCartDrawer();
+    };
+
+    loadProduct();
+  </script>
+</body>
+</html>
