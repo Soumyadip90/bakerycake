@@ -278,7 +278,7 @@
       if (finalizedOrder.email) formData.append('_cc', finalizedOrder.email);
       formData.append('_template', 'table');
       formData.append('_captcha', 'false');
-      formData.append('Order_ID', finalizedOrder.orderId);
+      formData.append('Order_ID', `${finalizedOrder.orderId} - Confirmed`);
       formData.append('Customer_Name', finalizedOrder.customerName);
       formData.append('Customer_Phone', finalizedOrder.phone);
       formData.append('email', finalizedOrder.email);
