@@ -274,7 +274,7 @@
 
       // Build FormSubmit payload
       const formData = new FormData();
-      formData.append('_subject', `New UPI Cake Order #${finalizedOrder.orderId} - SD BAKEHOUSE`);
+      formData.append('_subject', `Order Confirmed #${finalizedOrder.orderId} - SD BAKEHOUSE`);
       if (finalizedOrder.email) formData.append('_cc', finalizedOrder.email);
       formData.append('_template', 'table');
       formData.append('_captcha', 'false');
