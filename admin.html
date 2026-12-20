@@ -32,7 +32,7 @@
         <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl sm:rounded-2xl bg-blush border-2 border-cream flex items-center justify-center text-espresso font-sans font-extrabold text-xs sm:text-sm">SD</div>
         <div class="min-w-0">
           <span class="font-sans text-base sm:text-xl font-extrabold tracking-wide text-white block leading-none truncate">SD BAKEHOUSE</span>
-          <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.16em] sm:tracking-[0.22em] text-mint font-bold mt-0.5 block truncate">Admin Panel • Live Firestore</span>
+          <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.16em] sm:tracking-[0.22em] text-mint font-bold mt-0.5 block truncate">Admin Panel</span>
         </div>
       </div>
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
@@ -357,7 +357,7 @@
       document.getElementById('kpi-revenue').textContent = formatINR(activeRevenue);
 
       document.getElementById('cakes-tbody').innerHTML = cakes.length === 0
-        ? `<tr><td colspan="4" class="py-8 text-center text-cocoa/60 text-sm">No cakes in Firestore yet. Click <strong>Reset Default Data</strong> or <strong>+ Upload New Cake</strong>.</td></tr>`
+        ? `<tr><td colspan="4" class="py-8 text-center text-cocoa/60 text-sm">No cakes yet. Click <strong>Reset Default Data</strong> or <strong>+ Upload New Cake</strong>.</td></tr>`
         : cakes.map(c => {
             const sizeRowsHtml = (c.sizes || []).map((s, sIdx) => {
               const szStock = Number(s.stock || 0);
@@ -473,7 +473,7 @@
     window.openScreenshotModal = (orderId) => {
       const order = orders.find(o => o.orderId === orderId);
       if (!order?.paymentScreenshot) return;
-      document.getElementById('screenshot-modal-title').textContent = `UPI Proof — ${order.orderId} (${formatINR(order.total)})`;
+      document.getElementById('screenshot-modal-title').textContent = `UPI Proof — ${order.orderId}`;
       document.getElementById('screenshot-modal-img').src = order.paymentScreenshot;
       const m = document.getElementById('screenshot-modal');
       m.classList.remove('hidden'); m.classList.add('flex');
