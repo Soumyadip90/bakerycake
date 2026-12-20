@@ -262,7 +262,8 @@
       getOrderLineItems,
       compressImageFile
     } from './firebase-db.js';
-
+   
+    const ADMIN_EMAIL = 'soumyadipsd12@gmail.com'; 
     const AUTH_KEY = 'vc_india_admin_auth';
     const DEFAULT_CATEGORIES = ['Chocolate', 'Indian Fusion', 'Fruit & Floral', 'Cheesecake', 'Bento Cakes', 'Celebration'];
     const DEFAULT_PINCODES = ['700001', '700019', '700029', '700064', '700091', '400001', '560001', '110001'];
@@ -484,7 +485,7 @@
     };
 
     // window.updateOrderStatus = async (orderId, newStatus) => { await updateOrderStatusInDB(orderId, newStatus); };
-    const ADMIN_EMAIL = 'soumyadipsd12@gmail.com';
+    
 
     window.updateOrderStatus = async (orderId, newStatus) => {
       await updateOrderStatusInDB(orderId, newStatus);
@@ -504,7 +505,10 @@
 
       const formData = new FormData();
       formData.append('_subject', `Order Update: ${statusOrderId} - SD BAKEHOUSE`);
-      if (order.email) formData.append('_cc', order.email);
+      // if (order.email) formData.append('_cc', order.email);
+      if (customerEmail && customerEmail.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+        formData.append('_cc', ADMIN_EMAIL);
+      }
       formData.append('_template', 'table');
       formData.append('_captcha', 'false');
       formData.append('Order_ID', statusOrderId);
